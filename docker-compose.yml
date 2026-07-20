@@ -1,0 +1,26 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      PORT: 3000
+      CONCURRENCY: 5
+      MAX_DELAY_MS: 10000
+      REQUEST_TIMEOUT_MS: 10000
+      MAX_URLS_PER_JOB: 100
+    ports:
+      # Exposed only so the API can be poked with curl; the UI goes through nginx.
+      # Override with SERVER_PORT=... if 3000 is taken on the host.
+      - '${SERVER_PORT:-3000}:3000'
+    restart: unless-stopped
+
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    ports:
+      - '${CLIENT_PORT:-8080}:80'
+    depends_on:
+      - server
+    restart: unless-stopped
