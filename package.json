@@ -1,0 +1,22 @@
+{
+  "name": "url-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Async URL availability checker: NestJS API with a 5-slot worker pool + React client",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "test": "npm run test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
